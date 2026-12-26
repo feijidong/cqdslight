@@ -1,0 +1,21 @@
+cqdslight 1.0.0 — third-party credits
+
+This software is based in part on the work of the Independent JPEG Group.
+The Windows application statically links libjpeg-turbo 3.1.3, libpng 1.6.59,
+zlib 1.3.2, Little CMS 2.20, libwebp 1.6.0 (decoder), and LibTIFF 4.7.2.
+The respective notices are in the Licenses directory of each Windows package.
+Runtime support is compiled with LLVM-MinGW (see LLVM-MinGW.txt).
+Windows operating-system libraries are supplied by Windows.
+
+This application uses libheif 1.23.7 and libde265 1.1.3 as replaceable shared
+libraries under the GNU Lesser General Public License version 3 or later.
+Their original notices and the LGPL and GPL texts are included. Users may
+replace these DLLs with interface-compatible builds and may reverse engineer
+the combined work for debugging modifications of the LGPL libraries.
+Corresponding library sources and build instructions are included under
+Licenses in both Windows packages. No external decoder plugin is required.
+HEVC patent requirements may vary by use and jurisdiction.
+
+The demo photograph is included under the Unsplash License.
+https://unsplash.com/license
+https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=2200&q=93&fit=crop&fm=jpg

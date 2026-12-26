@@ -1,0 +1,20 @@
+Building replacement HEIC DLLs on macOS with LLVM-MinGW, Ninja and CMake
+Extract both supplied .tar.gz archives in the same empty directory.
+Put llvm-mingw-20261215-ucrt-macos-universal/bin on PATH. Run in Bash:
+
+set -eu
+prefix=x86_64-w64-mingw32
+flags=(-G Ninja -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64
+ -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=$prefix-clang
+ -DCMAKE_CXX_COMPILER=$prefix-clang++ -DCMAKE_RC_COMPILER=$prefix-windres
+ "-DCMAKE_INSTALL_PREFIX=$PWD/stage" "-DCMAKE_PREFIX_PATH=$PWD/stage"
+ "-DCMAKE_FIND_ROOT_PATH=$PWD/stage" -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY
+ -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
+ -DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON "-DCMAKE_SHARED_LINKER_FLAGS=-static -s"
+ -DCMAKE_POLICY_VERSION_MINIMUM=3.10)
+cmake -S libde265-1.1.3 -B de "${flags[@]}" -DENABLE_SDL=OFF -DENABLE_DECODER=OFF -DENABLE_AVX512=OFF
+cmake --build de --target install
+cmake -S libheif-1.23.7 -B heif "${flags[@]}" -DENABLE_PLUGIN_LOADING=OFF -DWITH_LIBDE265=ON -DWITH_LIBDE265_PLUGIN=OFF -DWITH_X265=OFF -DWITH_X264=OFF -DWITH_OpenH264_DECODER=OFF -DWITH_AOM_DECODER=OFF -DWITH_AOM_ENCODER=OFF -DWITH_EXAMPLES=OFF -DWITH_GDK_PIXBUF=OFF -DWITH_LIBSHARPYUV=OFF -DBUILD_DOCUMENTATION=OFF -DBUILD_TESTING=OFF
+cmake --build heif --target install
+
+Close the program and replace the two DLLs beside cqdslight.exe with the files from stage/bin.

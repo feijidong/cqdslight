@@ -1,0 +1,25 @@
+#include <windows.h>
+1 ICON "icon.ico"
+1 RT_MANIFEST "app.manifest"
+10 RCDATA "../macos/Assets/Sample.jpg"
+1 VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "FileDescription", "cqdslight Photo Optimizer"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductName", "cqdslight"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "OriginalFilename", "cqdslight.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0804, 1200
+  END
+END

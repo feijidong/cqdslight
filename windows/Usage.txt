@@ -1,0 +1,18 @@
+cqdslight 1.0.0  |  Windows 10 / 11 x64
+
+完整解压后运行 cqdslight.exe。请让 libheif.dll 和 libde265.dll 保留在同一目录。
+照片处理可离线运行，不需要另装 HEIF 或 HEVC 扩展、开发工具、VC++ 运行库、Python 或 .NET。
+
+1. 拖入修好的照片，或按 Ctrl+O 多选。左右方向键切换照片。
+2. 按 Ctrl+K 生成手机对照图。将原文件传到手机，在系统相册里比较四个版本。
+3. 选与电脑原片最接近的一档，按需微调，点「设为我的默认值」。
+4. 按 Ctrl+E 导出。可保存在原图旁、新建子文件夹或指定其他位置。重名时自动编号。
+5. Ctrl+B 切换预览。按 F1 查看帮助。
+
+A 仅转换，B +0.20 EV，C +0.40 EV，D +0.70 EV。
+「原图」预览为 SDR、sRGB 的未补光版本。屏幕和软件差异仍可能影响效果。
+输出为 8 位 sRGB SDR，JPEG 质量 96%，PNG 保留透明。不会复制原始 EXIF 及 GPS。
+支持 RGB JPEG、PNG、WebP 静态图、常见 TIFF 和使用 HEVC 的 HEIC/HEIF 主图。
+
+This software is based in part on the work of the Independent JPEG Group.
+第三方组件、许可条款及 HEIC 解码库对应源码位于 Licenses 文件夹。
